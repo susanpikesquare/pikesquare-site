@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTAButton from '../../components/CTAButton.astro';
+import { CONTACT_EMAIL } from '../../lib/site';
+
+// PikeSquare Games — the games division of PikeSquare, LLC.
+// Released titles first, then games in development, then the rest of our apps.
+
+type Game = {
+  name: string;
+  status: string;
+  tagline: string;
+  blurb: string;
+  facts: { label: string; value: string }[];
+  features: string[];
+  link?: { href: string; label: string };
+  gallery?: { src: string; caption: string }[];
+};
+
+const games: Game[] = [
+  {
+    name: 'Moonwake Café',
+    status: 'In development',
+    tagline: 'A cozy co-op puzzle game for one to three players.',
+    blurb:
+      "Moonwake Café is a couch co-op puzzle game. Players team up as a crew of cats running workshops and kitchens across six lantern-lit areas, from Lily Landing to Moonrise Port. Every stage is a small puzzle: stand on paw plates to open bridge gates, race timers, pull levers, and pass ingredients across the water so Pip the ferry otter can deliver each order before time runs out. Solo players can swap between two cats at any time.",
+    facts: [
+      { label: 'Genre', value: 'Co-op puzzle' },
+      { label: 'Players', value: '1–3, local co-op' },
+      { label: 'Engine', value: 'Custom, platform-independent C++' },
+      { label: 'Controls', value: 'Built for controllers' },
+    ],
+    features: [
+      'Six areas, each with its own crafts, stations, and hazards',
+      'Puzzle stages built on gates, pressure plates, timers, and levers',
+      'Star ratings, kitchen surprises, and unlockable outfits',
+      'Solo duo mode: one player steers two cats',
+    ],
+    gallery: [
+      { src: '/games/moonwake/stage-2-2.jpg', caption: 'Firefly Reach: one cat holds the paw plate so a friend can cross the bridge.' },
+      { src: '/games/moonwake/stage-3-5.jpg', caption: 'Each area brings new stations and a new layout to solve together.' },
+      { src: '/games/moonwake/stage-4-3.jpg', caption: 'Pip the ferry otter picks up finished orders from the dock.' },
+      { src: '/games/moonwake/stage-6-5.jpg', caption: 'Moonrise Port finale: every bridge is gated by plates, timers, and a lever.' },
+    ],
+  },
+  {
+    name: 'Cassino Royale: Card Game',
+    status: 'Available now on the App Store',
+    tagline: 'The classic two-player capture card game.',
+    blurb:
+      'Cassino Royale brings the traditional card game Cassino to iPhone and iPad. Match and combine cards to capture the table and race to 21 points against a computer opponent, a friend on the same device, or online through Game Center. A training mode suggests moves and explains the strategy behind them.',
+    facts: [
+      { label: 'Platforms', value: 'iPhone, iPad, Mac (Apple silicon), Vision Pro' },
+      { label: 'Genre', value: 'Card' },
+      { label: 'Rating', value: 'Ages 4+' },
+      { label: 'Price', value: 'Free, optional Premium unlock' },
+    ],
+    features: [
+      'Play the computer, pass-and-play, or online multiplayer with Game Center',
+      'Training mode and tutorial that teach strategy as you play',
+      'Daily challenges, quests, achievements, and a Memory Match mini-game',
+      'Five card decks and color themes; no ads and no data collection',
+    ],
+    link: {
+      href: 'https://apps.apple.com/us/app/cassino-royale-card-game/id6780693107',
+      label: 'View on the App Store →',
+    },
+  },
+];
+
+type App = {
+  name: string;
+  kind: string;
+  tagline: string;
+  logo?: string;
+  url?: string;
+  urlLabel?: string;
+};
+
+const apps: App[] = [
+  {
+    name: 'Uncorkd Wine',
+    kind: 'Consumer app · iOS',
+    tagline: "A social app for wine lovers to track, rate, and share what they're drinking.",
+    logo: '/showcase/uncorkd-logo.png',
+    url: 'https://apps.apple.com/us/app/uncorkd-wine/id6763512586',
+    urlLabel: 'App Store →',
+  },
+  {
+    name: 'Keepswell',
+    kind: 'Consumer app · SMS + web',
+    tagline: 'SMS-first social journaling with a companion app for sharing life with the people you love.',
+    logo: '/showcase/keepswell-logo.png',
+    url: 'https://keepswell.com/',
+    urlLabel: 'Visit →',
+  },
+  {
+    name: 'PrismIQ',
+    kind: 'Business app · web',
+    tagline: 'AI-powered business cases for sales and customer success teams.',
+    logo: '/showcase/prismiq-logo.png',
+    url: 'https://calculator.pikesquare.co/',
+    urlLabel: 'Visit →',
+  },
+  {
+    name: 'FormationIQ',
+    kind: 'Business app · web',
+    tagline: 'A revenue-intelligence work hub for AEs, AMs, and CSMs on top of Salesforce.',
+    url: 'https://formationiq.pikesquare.co/',
+    urlLabel: 'Visit →',
+  },
+  {
+    name: 'HomeHero',
+    kind: 'Client project · web + iOS',
+    tagline: 'A home and chores management app. We supported web and iOS development.',
+    logo: '/showcase/homehero-logo.png',
+  },
+];
+---
+
+<BaseLayout
+  title="Games — PikeSquare"
+  description="PikeSquare Games is the games and apps studio of PikeSquare, LLC: Cassino Royale on the App Store and Moonwake Café, a co-op puzzle game in development."
+>
+  <!-- Hero -->
+  <section class="border-b border-ink/10">
+    <div class="mx-auto max-w-4xl px-6 pb-16 pt-20">
+      <p class="text-sm font-semibold uppercase tracking-wider text-accent">PikeSquare Games</p>
+      <h1 class="mt-3 font-display text-4xl font-bold tracking-tight text-deep md:text-5xl">
+        Games and apps from our studio.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted">
+        PikeSquare Games is the games division of PikeSquare, LLC. We design, build, and ship our own titles, from
+        a released card game on the App Store to a cozy co-op puzzle game made for playing together on the couch.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 text-sm">
+        <a href="#moonwake-cafe" class="rounded-full border border-ink/15 bg-white px-4 py-2 font-semibold text-deep hover:border-accent">Moonwake Café</a>
+        <a href="#cassino-royale-card-game" class="rounded-full border border-ink/15 bg-white px-4 py-2 font-semibold text-deep hover:border-accent">Cassino Royale</a>
+        <a href="#apps" class="rounded-full border border-ink/15 bg-white px-4 py-2 font-semibold text-deep hover:border-accent">Our apps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games -->
+  {
+    games.map((g, i) => (
+      <section
+        id={g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}
+        class:list={['scroll-mt-24 border-b border-ink/10', i % 2 === 0 ? 'bg-white' : 'bg-bg']}
+      >
+        <div class="mx-auto max-w-6xl px-6 py-20">
+          <div class="grid gap-10 lg:grid-cols-5">
+            <div class="lg:col-span-2">
+              <span class="inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                {g.status}
+              </span>
+              <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-deep md:text-4xl">{g.name}</h2>
+              <p class="mt-3 text-lg font-semibold text-ink">{g.tagline}</p>
+              <p class="mt-4 text-base leading-relaxed text-muted">{g.blurb}</p>
+              <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-ink/10 bg-bg p-5 text-sm">
+                {g.facts.map((f) => (
+                  <div>
+                    <dt class="font-semibold text-deep">{f.label}</dt>
+                    <dd class="mt-1 text-muted">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {g.link && (
+                <a
+                  href={g.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 inline-flex items-center rounded-full bg-deep px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent"
+                >
+                  {g.link.label}
+                </a>
+              )}
+            </div>
+            <div class="lg:col-span-3">
+              <ul class="grid gap-3 sm:grid-cols-2">
+                {g.features.map((f) => (
+                  <li class="flex gap-3 rounded-xl border border-ink/10 bg-white p-4 text-sm text-ink">
+                    <span aria-hidden="true" class="mt-1 inline-block h-2 w-2 flex-none bg-accent" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              {g.gallery && (
+                <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                  {g.gallery.map((img) => (
+                    <figure class="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+                      <img src={img.src} alt={img.caption} width="1280" height="720" class="h-auto w-full" loading="lazy" />
+                      <figcaption class="p-3 text-xs text-muted">{img.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <!-- Apps -->
+  <section id="apps" class="scroll-mt-24 border-b border-ink/10">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <p class="text-sm font-semibold uppercase tracking-wider text-accent">Beyond games</p>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-deep">Apps we've built and shipped.</h2>
+      <p class="mt-4 max-w-2xl text-base text-muted">
+        The same studio builds consumer and business apps. See more detail on our <a href="/showcase" class="font-semibold text-deep underline-offset-4 hover:underline">showcase</a>.
+      </p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          apps.map((a) => (
+            <article class="flex flex-col rounded-2xl border border-ink/10 bg-white p-6">
+              {a.logo ? (
+                <div class="flex h-24 items-center justify-center rounded-xl border border-ink/10 bg-bg p-5">
+                  <img src={a.logo} alt={`${a.name} logo`} class="max-h-full max-w-full object-contain" loading="lazy" />
+                </div>
+              ) : (
+                <div class="flex h-24 items-center justify-center rounded-xl border border-ink/10 bg-bg p-5">
+                  <span class="font-display text-2xl font-bold text-deep">{a.name}</span>
+                </div>
+              )}
+              <h3 class="mt-4 font-display text-lg font-bold text-deep">{a.name}</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted-soft">{a.kind}</p>
+              <p class="mt-3 flex-1 text-sm text-ink">{a.tagline}</p>
+              {a.url && (
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-4 text-sm font-semibold text-deep underline-offset-4 hover:underline"
+                >
+                  {a.urlLabel}
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="mx-auto max-w-3xl px-6 py-20 text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-deep md:text-4xl">Partners, press, and platforms.</h2>
+      <p class="mt-4 text-muted">
+        For publishing, platform, or press inquiries about PikeSquare Games, write to
+        <a href={`mailto:${CONTACT_EMAIL}`} class="font-semibold text-deep underline-offset-4 hover:underline">{CONTACT_EMAIL}</a>.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <CTAButton />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
