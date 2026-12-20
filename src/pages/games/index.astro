@@ -14,6 +14,8 @@ type Game = {
   facts: { label: string; value: string }[];
   features: string[];
   link?: { href: string; label: string };
+  icon?: string;
+  portrait?: boolean; // phone screenshots: show in a narrower, multi-column grid
   gallery?: { src: string; caption: string }[];
 };
 
@@ -65,6 +67,15 @@ const games: Game[] = [
       href: 'https://apps.apple.com/us/app/cassino-royale-card-game/id6780693107',
       label: 'View on the App Store →',
     },
+    icon: '/games/cassino/icon.png',
+    portrait: true,
+    gallery: [
+      { src: '/games/cassino/01-home.jpg', caption: 'Home: new game, daily challenge, leaderboard, and built-in rules.' },
+      { src: '/games/cassino/02-game-pirate.jpg', caption: 'A hand against Pip, the computer opponent, on the Pirate deck.' },
+      { src: '/games/cassino/03-game-neon.jpg', caption: "The 80's Neon deck." },
+      { src: '/games/cassino/04-training-zen.jpg', caption: 'Training mode suggests a move and explains why.' },
+      { src: '/games/cassino/05-deck-gallery.jpg', caption: 'Unlock decks with coins earned by winning.' },
+    ],
   },
 ];
 
@@ -151,6 +162,9 @@ const apps: App[] = [
         <div class="mx-auto max-w-6xl px-6 py-20">
           <div class="grid gap-10 lg:grid-cols-5">
             <div class="lg:col-span-2">
+              {g.icon && (
+                <img src={g.icon} alt={`${g.name} app icon`} width="256" height="256" class="mb-4 h-20 w-20 rounded-[22%] border border-ink/10 shadow-sm" />
+              )}
               <span class="inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
                 {g.status}
               </span>
@@ -186,10 +200,17 @@ const apps: App[] = [
                 ))}
               </ul>
               {g.gallery && (
-                <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class:list={['mt-6 grid gap-4', g.portrait ? 'grid-cols-2 sm:grid-cols-3' : 'sm:grid-cols-2']}>
                   {g.gallery.map((img) => (
                     <figure class="overflow-hidden rounded-2xl border border-ink/10 bg-white">
-                      <img src={img.src} alt={img.caption} width="1280" height="720" class="h-auto w-full" loading="lazy" />
+                      <img
+                        src={img.src}
+                        alt={img.caption}
+                        width={g.portrait ? 640 : 1280}
+                        height={g.portrait ? 1391 : 720}
+                        class="h-auto w-full"
+                        loading="lazy"
+                      />
                       <figcaption class="p-3 text-xs text-muted">{img.caption}</figcaption>
                     </figure>
                   ))}
